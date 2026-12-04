@@ -1037,6 +1037,10 @@ async function init() {
     view.innerHTML = cheer('Не вдалося завантажити дані. Перевір інтернет і онови сторінку.', 'sad');
     return;
   }
+  // кроки, які Claude позначив зробленими в data.json ("done": true), ставимо один раз; далі River може зняти галочку
+  { const seen = new Set(store.get('presetSteps', [])); let ch = false;
+    for (const tk of DATA.tasks) for (const s of tk.steps || []) if (s.done && !seen.has(s.id)) { seen.add(s.id); state.steps[s.id] = true; ch = true; }
+    if (ch) { store.set('steps', state.steps); store.set('presetSteps', [...seen]); } }
   // ?zoom_<предмет>=<посилання> зберігає Zoom-лінк лише на цьому телефоні, у репозиторії його немає
   const qs = new URLSearchParams(location.search); let gotLink = false;
   for (const [k, v] of qs) if (k.startsWith('zoom_') && /^https:\/\/[\w.-]*zoom\.us\//.test(v) && DATA.subjects.some(s => s.id === k.slice(5))) { state.links[k.slice(5)] = v; gotLink = true; }
