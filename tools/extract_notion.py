@@ -110,7 +110,7 @@ for lid,subj,pid,kind,date in LECT:
     index.append(dict(id=lid,subject=subj,kind=kind,title=title,date=date,file=f'{lid}.html',points=len(points),minutes=max(5,round(len(re.sub('<[^>]+>','',html).split())/180))))
     print(lid,title[:50],len(html))
 # Static flashcard decks written in the repo (data/src/<id>.md): ## question / @@ label / answer
-STATIC=[('corr-r1','corr','Розділ I: питання до контрольної з відповідями')]
+STATIC=[('corr-r1','corr','Розділ I: питання до контрольної з відповідями'),('corr-exam','corr','Іспит: 50 питань з відповідями')]
 for lid,subj,title in STATIC:
     src=open(f'{OUT}/../src/{lid}.md',encoding='utf-8').read()
     src=re.sub(r'<!--.*?-->','',src,flags=re.S)

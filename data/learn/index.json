@@ -214,5 +214,13 @@
   "title": "Розділ I: питання до контрольної з відповідями",
   "count": 21,
   "file": "corr-r1.json"
+ },
+ {
+  "id": "corr-exam",
+  "subject": "corr",
+  "kind": "qa",
+  "title": "Іспит: 50 питань з відповідями",
+  "count": 50,
+  "file": "corr-exam.json"
  }
 ]
