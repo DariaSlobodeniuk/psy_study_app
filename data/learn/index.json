@@ -206,5 +206,13 @@
   "title": "80 питань до іспиту з відповідями",
   "count": 80,
   "file": "meth-qa.json"
+ },
+ {
+  "id": "corr-r1",
+  "subject": "corr",
+  "kind": "qa",
+  "title": "Розділ I: питання до контрольної з відповідями",
+  "count": 21,
+  "file": "corr-r1.json"
  }
 ]

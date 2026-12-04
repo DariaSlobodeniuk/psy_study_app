@@ -105,7 +105,23 @@ for lid,subj,pid,kind,date in LECT:
     # review points from blue callout
     m=re.search(r'<div class="callout blue">(.*?)</div>',html,re.S)
     points=re.findall(r'<li>(.*?)</li>',m.group(1),re.S) if m else []
+    html=html.replace('з коротким вдихом і довгим вдихом знову, тобто часто і поверхнево','часто і поверхнево')  # fixed in Notion 28.11, old fetch cached
     open(f'{OUT}/{lid}.html','w',encoding='utf-8').write(html)
     index.append(dict(id=lid,subject=subj,kind=kind,title=title,date=date,file=f'{lid}.html',points=len(points),minutes=max(5,round(len(re.sub('<[^>]+>','',html).split())/180))))
     print(lid,title[:50],len(html))
+# Static flashcard decks written in the repo (data/src/<id>.md): ## question / @@ label / answer
+STATIC=[('corr-r1','corr','Розділ I: питання до контрольної з відповідями')]
+for lid,subj,title in STATIC:
+    src=open(f'{OUT}/../src/{lid}.md',encoding='utf-8').read()
+    src=re.sub(r'<!--.*?-->','',src,flags=re.S)
+    cards=[]
+    for blk in re.split(r'\n(?=## )',src):
+        if not blk.startswith('## '): continue
+        head,_,body=blk.partition('\n'); q=head[3:].strip(); lab=''
+        m=re.match(r'\s*@@ (.*)\n',body)
+        if m: lab=m.group(1).strip(); body=body[m.end():]
+        cards.append(dict(q=q,lecture=lab,a=markdown.markdown(body.strip())))
+    json.dump(cards,open(f'{OUT}/{lid}.json','w',encoding='utf-8'),ensure_ascii=False)
+    index.append(dict(id=lid,subject=subj,kind='qa',title=title,count=len(cards),file=f'{lid}.json'))
+    print(lid,len(cards),'cards')
 json.dump(index,open(f'{OUT}/index.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
