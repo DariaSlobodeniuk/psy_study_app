@@ -222,5 +222,13 @@
   "title": "Іспит: 50 питань з відповідями",
   "count": 50,
   "file": "corr-exam.json"
+ },
+ {
+  "id": "cog-zalik",
+  "subject": "cog",
+  "kind": "qa",
+  "title": "Залік: 41 питання з відповідями",
+  "count": 41,
+  "file": "cog-zalik.json"
  }
 ]
