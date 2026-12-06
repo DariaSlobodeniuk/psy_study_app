@@ -753,7 +753,8 @@ function startQuiz(id, only) {
   else items = (only || QUIZ[id].map((_, qi) => qi)).map(qi => ({ lid: id, qi }));
   if (id !== 'mix') items = shuffle(items);
   items.forEach(it => it.perm = shuffle([0, 1, 2, 3]));
-  state.quiz = { id, items, pos: 0, picked: null, score: 0, wrong: [] };
+  const lim = !only && lesson(id)?.minutes && lesson(id)?.kind === 'test' ? lesson(id).minutes : 0;
+  state.quiz = { id, items, pos: 0, picked: null, score: 0, wrong: [], until: lim ? Date.now() + lim * 60000 : 0 };
   state.tab = 'tests'; store.set('tab', 'tests'); state.reading = null; state.deck = null;
   render(); window.scrollTo({ top: 0 });
 }
@@ -803,11 +804,14 @@ function renderTests() {
 function renderQuiz() {
   const z = state.quiz, n = z.items.length;
   const title = z.id === 'mix' ? 'Змішаний тест' : lesson(z.id)?.title || '';
-  let html = `<div class="backbar"><button data-quiz-exit>‹ До тестів</button><span class="small muted">${Math.min(z.pos + 1, n)} з ${n}</span></div>
+  if (z.until && z.pos < n && Date.now() >= z.until) { z.timeUp = true; z.pos = n; }
+  const left = z.until && z.pos < n ? Math.max(0, Math.ceil((z.until - Date.now()) / 1000)) : 0;
+  let html = `<div class="backbar"><button data-quiz-exit>‹ До тестів</button><span class="small muted">${left ? `<b id="qtimer">⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</b> · ` : ''}${Math.min(z.pos + 1, n)} з ${n}</span></div>
     <div class="mini" style="margin:0 4px 14px"><span style="width:${z.pos / n * 100}%"></span></div>`;
   if (z.pos === n) {
     const pct = Math.round(z.score / n * 100);
     const msg = pct >= 90 ? 'Майже все правильно! Ти чудово знаєш цю тему 💜' : pct >= 70 ? 'Дуже добре! Лишилось трохи підтягнути.' : pct >= 50 ? 'Непогано для початку. Перечитай конспект і спробуй ще раз.' : 'Тема ще свіжа, це нормально. Почитай конспект, а потім повернись сюди.';
+    if (z.timeUp) html += `<p class="small muted" style="margin:0 4px 10px">⏱ Час вийшов. Питання без відповіді зараховано як неправильні.</p>`;
     html += `<div class="card quiz-result"><div class="big">${z.score} з ${n}</div><div class="muted">${title ? esc(title) : ''}</div></div>` + cheer(msg, pct >= 90 ? 'excited' : pct >= 70 ? 'proud' : pct >= 50 ? 'love' : 'sad');
     html += `<div class="stack" style="margin-top:12px">
       ${z.wrong.length ? `<button class="btn block" data-quiz-wrong>Повторити помилки (${z.wrong.length})</button>` : ''}
@@ -1054,6 +1058,19 @@ async function init() {
   if (!state.profile) profileSheet();
   checkReminders();
   setInterval(() => { checkReminders(); if (state.tab === 'today') render(); }, 60_000);
+  // таймер для тестів з обмеженням часу (minutes у _tests)
+  setInterval(() => {
+    const z = state.quiz; if (!z || !z.until || z.pos >= z.items.length) return;
+    const left = Math.max(0, Math.ceil((z.until - Date.now()) / 1000));
+    if (!left) {
+      for (let k = z.pos + (z.picked !== null ? 1 : 0); k < z.items.length; k++) z.wrong.push(z.items[k]);
+      z.timeUp = true; z.pos = z.items.length;
+      const r = state.quizRes[z.id] || { best: 0 }, pct = Math.round(z.score / z.items.length * 100);
+      state.quizRes[z.id] = { best: Math.max(r.best || 0, pct), last: pct, at: iso(today()) }; store.set('quizRes', state.quizRes);
+      return render();
+    }
+    const el = document.getElementById('qtimer'); if (el) el.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  }, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); checkReminders(); } });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }

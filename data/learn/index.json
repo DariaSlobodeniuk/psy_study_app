@@ -238,5 +238,93 @@
   "title": "Залік: 41 питання з відповідями",
   "count": 41,
   "file": "cog-zalik.json"
+ },
+ {
+  "id": "cris-1",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 1. Поняття та завдання кризової психології",
+  "date": "2026-12-06",
+  "file": "cris-1.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-2",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 2. Категорія кризи. Типологія і періодизація криз",
+  "date": "2026-12-06",
+  "file": "cris-2.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-3",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 3. Кризи особистісного розвитку. Екзистенційні кризи і самогубство",
+  "date": "2026-12-06",
+  "file": "cris-3.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-4",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 4. Ненормативні кризи. Надзвичайні ситуації",
+  "date": "2026-12-06",
+  "file": "cris-4.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-5",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 5. Професійні і сімейні кризи",
+  "date": "2026-12-06",
+  "file": "cris-5.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-6",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 6. Основні засоби психологічної допомоги в кризі",
+  "date": "2026-12-06",
+  "file": "cris-6.html",
+  "points": 4,
+  "minutes": 5
+ },
+ {
+  "id": "cris-7",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 7. Методи термінової допомоги: дебрифінг і активне слухання",
+  "date": "2026-12-06",
+  "file": "cris-7.html",
+  "points": 4,
+  "minutes": 5
+ },
+ {
+  "id": "cris-8",
+  "subject": "cris",
+  "kind": "lecture",
+  "title": "Лекція 8. Психологічний супровід особистості в кризі",
+  "date": "2026-12-06",
+  "file": "cris-8.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "cris-pz2",
+  "subject": "cris",
+  "kind": "qa",
+  "title": "Практичне заняття 2: 30 питань з відповідями",
+  "count": 30,
+  "file": "cris-pz2.json"
  }
 ]
