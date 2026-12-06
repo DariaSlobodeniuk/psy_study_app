@@ -208,6 +208,14 @@
   "file": "meth-qa.json"
  },
  {
+  "id": "meth-main",
+  "subject": "meth",
+  "kind": "qa",
+  "title": "Головне і цікаве з курсу",
+  "count": 26,
+  "file": "meth-main.json"
+ },
+ {
   "id": "corr-r1",
   "subject": "corr",
   "kind": "qa",
