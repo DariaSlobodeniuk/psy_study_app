@@ -260,6 +260,16 @@
   "minutes": 13
  },
  {
+  "id": "mil-18",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 18. Сім'я та сімейна динаміка, частина 2",
+  "date": "2026-12-17",
+  "file": "mil-18.html",
+  "points": 0,
+  "minutes": 23
+ },
+ {
   "id": "mil-ref",
   "subject": "mil",
   "kind": "ref",
