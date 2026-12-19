@@ -54,6 +54,7 @@ LECT=[  # id, subject, notion id, kind, date
  ('mil-11','mil','43b1407deeae8188846acaf4dfe9769b','lecture','2026-11-26'),
  ('mil-12','mil','4261407deeae81d1829dd1fce70a5023','lecture','2026-11-28'),
  ('mil-13','mil','43b1407deeae814e973ef2fabd9d9c98','lecture','2026-12-03'),
+ ('mil-14','mil','43b1407deeae81e9bcacc28b079ddd21','lecture','2026-12-08'),
  ('mil-ref','mil','40e1407deeae811b8d8be7a8f3b52f35','ref',None),
  ('meth-qa','meth','4001407deeae8108a6a4f3129b97735c','qa',None),
 ]

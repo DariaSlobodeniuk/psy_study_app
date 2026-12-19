@@ -220,6 +220,16 @@
   "minutes": 12
  },
  {
+  "id": "mil-14",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 14. Адиктивна поведінка, частина 2",
+  "date": "2026-12-08",
+  "file": "mil-14.html",
+  "points": 0,
+  "minutes": 8
+ },
+ {
   "id": "mil-ref",
   "subject": "mil",
   "kind": "ref",
