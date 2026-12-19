@@ -180,6 +180,26 @@
   "minutes": 11
  },
  {
+  "id": "mil-10",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 10. Порушення сну та кошмари",
+  "date": "2026-11-24",
+  "file": "mil-10.html",
+  "points": 0,
+  "minutes": 12
+ },
+ {
+  "id": "mil-11",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 11. Проективні методики та метафоричні карти",
+  "date": "2026-11-26",
+  "file": "mil-11.html",
+  "points": 0,
+  "minutes": 9
+ },
+ {
   "id": "mil-12",
   "subject": "mil",
   "kind": "lecture",
