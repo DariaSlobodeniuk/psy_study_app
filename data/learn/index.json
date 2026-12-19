@@ -240,6 +240,16 @@
   "minutes": 16
  },
  {
+  "id": "mil-16",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 16. Реабілітація через творчість та мистецтво",
+  "date": "2026-12-12",
+  "file": "mil-16.html",
+  "points": 0,
+  "minutes": 14
+ },
+ {
   "id": "mil-ref",
   "subject": "mil",
   "kind": "ref",
