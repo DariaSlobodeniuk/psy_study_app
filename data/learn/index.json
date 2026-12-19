@@ -230,6 +230,16 @@
   "minutes": 8
  },
  {
+  "id": "mil-15",
+  "subject": "mil",
+  "kind": "lecture",
+  "title": "Лекція 15. Тілесноорієнтовані підходи",
+  "date": "2026-12-10",
+  "file": "mil-15.html",
+  "points": 0,
+  "minutes": 16
+ },
+ {
   "id": "mil-ref",
   "subject": "mil",
   "kind": "ref",
