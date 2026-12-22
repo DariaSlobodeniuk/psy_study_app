@@ -422,5 +422,95 @@
   "title": "Практичне заняття 2: 30 питань з відповідями",
   "count": 30,
   "file": "cris-pz2.json"
+ },
+ {
+  "id": "teach-1",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 1. Предмет, мета, завдання і методи курсу",
+  "date": "2026-12-22",
+  "file": "teach-1.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-2",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 2. Основні тенденції розвитку і стратегії сучасної психологічної освіти",
+  "date": "2026-12-22",
+  "file": "teach-2.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-3",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 3. Нормативно-правове забезпечення викладання психології",
+  "date": "2026-12-22",
+  "file": "teach-3.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-4",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекції 4–5. Методи та прийоми навчання психології",
+  "date": "2026-12-22",
+  "file": "teach-4.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-6",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 6. Навчальна та виробнича практика здобувачів",
+  "date": "2026-12-22",
+  "file": "teach-6.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-7",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 7. Лекція у вищій школі",
+  "date": "2026-12-22",
+  "file": "teach-7.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-8",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 8. Роль практичних занять у ЗВО",
+  "date": "2026-12-22",
+  "file": "teach-8.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-9",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 9. Зміст навчального матеріалу і засоби його структурування. Методи навчання",
+  "date": "2026-12-22",
+  "file": "teach-9.html",
+  "points": 5,
+  "minutes": 5
+ },
+ {
+  "id": "teach-10",
+  "subject": "teach",
+  "kind": "lecture",
+  "title": "Лекція 10. Основні закономірності процесу засвоєння психологічних знань",
+  "date": "2026-12-22",
+  "file": "teach-10.html",
+  "points": 5,
+  "minutes": 5
  }
 ]
