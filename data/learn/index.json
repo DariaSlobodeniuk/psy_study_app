@@ -296,6 +296,14 @@
   "file": "meth-main.json"
  },
  {
+  "id": "teach-zalik",
+  "subject": "teach",
+  "kind": "qa",
+  "title": "Залік: 17 питань з відповідями",
+  "count": 17,
+  "file": "teach-zalik.json"
+ },
+ {
   "id": "corr-r1",
   "subject": "corr",
   "kind": "qa",
